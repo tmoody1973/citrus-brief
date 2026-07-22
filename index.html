@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Citrus — a taste operating system for photographers</title>
+<meta name="description" content="A working brief: where the idea stands, what's decided, what isn't, and where you come in." />
+<style>
+  :root {
+    --paper:      #F4F4F1;
+    --paper-sunk: #EAEAE4;
+    --rule:       #D6D7CE;
+    --ink:        #191B18;
+    --ink-soft:   #565A52;
+    --ink-faint:  #7C8077;
+    --zest:       #5F7310;
+    --blood:      #A93D24;
+
+    --font-display: ui-sans-serif, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --font-body: "Iowan Old Style", Charter, "Palatino Linotype", Palatino, Georgia, serif;
+    --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+    --measure: 36rem;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper:      #14160F;
+      --paper-sunk: #1D2016;
+      --rule:       #33372A;
+      --ink:        #E9EADF;
+      --ink-soft:   #A8AC9C;
+      --ink-faint:  #7E8375;
+      --zest:       #AFC63F;
+      --blood:      #E0785A;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:      #14160F;
+    --paper-sunk: #1D2016;
+    --rule:       #33372A;
+    --ink:        #E9EADF;
+    --ink-soft:   #A8AC9C;
+    --ink-faint:  #7E8375;
+    --zest:       #AFC63F;
+    --blood:      #E0785A;
+  }
+  :root[data-theme="light"] {
+    --paper:      #F4F4F1;
+    --paper-sunk: #EAEAE4;
+    --rule:       #D6D7CE;
+    --ink:        #191B18;
+    --ink-soft:   #565A52;
+    --ink-faint:  #7C8077;
+    --zest:       #5F7310;
+    --blood:      #A93D24;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: clamp(2.5rem, 7vw, 5rem) 1.375rem 6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--zest);
+    margin: 0;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 11vw, 4.25rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+    margin: 0;
+  }
+
+  .sub {
+    font-family: var(--font-display);
+    font-size: clamp(1.125rem, 4vw, 1.375rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+    color: var(--ink-soft);
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .byline {
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    font-style: normal;
+    color: var(--ink-faint);
+    margin: 0;
+    padding-bottom: 0.625rem;
+    border-bottom: 2px solid var(--ink);
+    text-wrap: pretty;
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.14;
+    text-wrap: balance;
+    margin: 2.5rem 0 0;
+  }
+
+  h3 {
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: -0.008em;
+    line-height: 1.25;
+    text-wrap: balance;
+    margin: 1.5rem 0 0;
+  }
+
+  p { margin: 0; text-wrap: pretty; }
+  strong { font-weight: 700; }
+
+  .claim {
+    font-family: var(--font-display);
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: 1.42;
+    letter-spacing: -0.012em;
+    border-left: 3px solid var(--zest);
+    padding: 0.25rem 0 0.25rem 1.125rem;
+    margin: 0.375rem 0;
+    text-wrap: pretty;
+  }
+
+  .alarm {
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--blood);
+    margin: 0.25rem 0;
+  }
+
+  .pull {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.32;
+    letter-spacing: -0.018em;
+    color: var(--zest);
+    margin: 1.125rem 0;
+    text-wrap: balance;
+  }
+
+  /* ---- tables ---- */
+  .tablewrap { overflow-x: auto; margin: 1rem 0 0; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+  th, td {
+    text-align: left;
+    padding: 0.625rem 0.75rem 0.625rem 0;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  th {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    border-bottom: 1px solid var(--ink);
+  }
+  td:last-child, th:last-child { padding-right: 0; }
+  .done { color: var(--zest); font-weight: 700; }
+  .todo { color: var(--blood); font-weight: 700; }
+
+  .grid-table th:first-child { width: 30%; }
+  .grid-table td { color: var(--ink-soft); }
+  .grid-table td strong { color: var(--ink); }
+
+  /* ---- settings card ---- */
+  .card {
+    background: var(--paper-sunk);
+    border: 1px solid var(--rule);
+    padding: 1.25rem 1.25rem 1.125rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    margin: 1.125rem 0 0.25rem;
+    overflow-x: auto;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    font-size: 0.625rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    padding-bottom: 0.625rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid var(--rule);
+    white-space: nowrap;
+  }
+  .card-head b { color: var(--zest); font-weight: 700; }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1.5rem;
+    padding: 0.1875rem 0;
+    white-space: nowrap;
+  }
+  .row span:first-child { color: var(--ink-soft); }
+  .row span:last-child { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .row .hint { color: var(--ink-faint); font-weight: 400; }
+  .card-post {
+    margin-top: 0.875rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--rule);
+    color: var(--blood);
+    white-space: normal;
+    line-height: 1.45;
+  }
+  .card-post b {
+    display: block;
+    font-size: 0.625rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    margin-bottom: 0.3125rem;
+  }
+  .caption {
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    color: var(--ink-faint);
+    margin: 0;
+  }
+
+  /* ---- open questions: a real enumerated list ---- */
+  .questions {
+    list-style: none;
+    counter-reset: q;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .questions li {
+    counter-increment: q;
+    display: grid;
+    grid-template-columns: 1.875rem 1fr;
+    gap: 0 0.75rem;
+    font-size: 1rem;
+  }
+  .questions li::before {
+    content: counter(q, decimal-leading-zero);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--zest);
+    line-height: 1.62;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---- plain bullet lists ---- */
+  .bullets {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .bullets li {
+    display: grid;
+    grid-template-columns: 0.5rem 1fr;
+    gap: 0.875rem;
+    align-items: start;
+    font-size: 1rem;
+  }
+  .bullets li::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-top: 0.5625rem;
+    background: var(--zest);
+  }
+
+  /* ---- experiment steps ---- */
+  .steps {
+    list-style: none;
+    counter-reset: step;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+  .steps li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 1.625rem 1fr;
+    gap: 0 0.75rem;
+    font-size: 1rem;
+  }
+  .steps li::before {
+    content: counter(step);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--zest);
+    line-height: 1.62;
+  }
+
+  .divider {
+    border: 0;
+    border-top: 2px solid var(--ink);
+    margin: 3.25rem 0 0;
+  }
+
+  .closing {
+    background: var(--paper-sunk);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--zest);
+    padding: 1.5rem 1.375rem;
+    margin-top: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+  .closing h2 { margin: 0; }
+
+  .signoff {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--zest);
+    text-align: center;
+    margin: 3rem 0 0;
+    text-wrap: balance;
+  }
+
+  .note {
+    font-size: 0.9375rem;
+    color: var(--ink-soft);
+    border-left: 2px solid var(--rule);
+    padding-left: 0.875rem;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">Working brief</p>
+  <h1>Citrus</h1>
+  <p class="sub">A taste operating system for photographers</p>
+  <p class="byline">Where the idea stands, what's decided, what isn't, and where you come in.</p>
+
+  <h2>The one claim everything rests on</h2>
+  <p class="claim">Look at photos someone loves. Write down <em>how they see</em> in a structured way. Translate that into exact settings for the camera they already own — and the photos come out feeling like theirs.</p>
+  <p>That's it. That's the whole thing. Every other feature Citrus could grow sits on top of this one claim.</p>
+  <p class="alarm">And the claim is currently unproven. Not "probably fine." Unproven.</p>
+  <p>If it's false, we find out in a weekend with a handful of photographers rather than after a year of building. That's the first thing I want us to do together.</p>
+
+  <hr class="divider" />
+
+  <h2>What a Strain is</h2>
+  <p>Think about a DJ with a recognisable sound. You can pick out one of their sets in thirty seconds, even though every set is different records, a different room, a different crowd. That sound isn't any one playlist. It's a set of tendencies — what they reach for, what they avoid, how they like things to feel.</p>
+  <p><strong>A Strain is that sound, written down.</strong> A structured description of someone's visual taste that belongs to no camera, the way a DJ's sound belongs to no venue.</p>
+  <p><strong>A Recipe is the setlist for one specific room.</strong> The same taste, translated into the exact knobs of one specific body. Different camera, different Recipe, same person.</p>
+  <p class="pull">Presets are Recipes with no Strain behind them — which is why a preset that looks incredible on someone else's files falls apart on yours.</p>
+
+  <h3>What's written into a Strain</h3>
+  <p><strong>The half a camera can act on.</strong> Tone: inky shadows or lifted, protected highlights or open, punchy or flat. Colour: rich or muted, warm or cool, which hues recur, whether skin has to stay believable. Texture: clean or grainy, crisp or soft, glowy or gritty.</p>
+  <p><strong>The half it can't.</strong> What they point the camera at — recurring subjects, the light they chase, how close they get, mood. No setting acts on this. We record it anyway, because it's genuinely part of taste, and it's how you'd ever show someone their eye changing.</p>
+  <p>Every entry is a slider from −100 to +100, zero meaning no strong preference. Every entry carries a confidence level and its evidence — data inside the files, a named film stock, visual analysis, or something the photographer said. It never claims more certainty than it has.</p>
+
+  <hr class="divider" />
+
+  <h2>What already exists</h2>
+  <p>Not a pitch deck. Actual work:</p>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>Piece</th><th>State</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Strain schema</td><td><span class="done">Written.</span> Two halves, confidence and evidence on every dimension.</td></tr>
+        <tr><td>Platform profile schema</td><td><span class="done">Written.</span> Generalised across vendors.</td></tr>
+        <tr><td>Camera profiles</td><td><span class="done">Four.</span> Fuji X-T5, Fuji X-S20, Canon R7, Canon 7D — real menus, real ranges, real coverage numbers.</td></tr>
+        <tr><td>Architecture rules</td><td><span class="done">Locked.</span></td></tr>
+        <tr><td>The engine</td><td><span class="todo">Not built.</span> Next up.</td></tr>
+        <tr><td>Anything with a screen</td><td><span class="todo">Not built.</span> Deliberately last.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:1rem">An iPhone profile and a Lightroom profile are next, taking us to six targets.</p>
+
+  <hr class="divider" />
+
+  <h2>The architecture call that matters most</h2>
+  <p class="pull">No AI touches the translation.</p>
+  <p>AI reads the photos and drafts the description. That is its entire job, and a human signs off before the description is frozen.</p>
+  <p>The step that turns a description into settings is deterministic code. Same Strain, same camera, same engine version → byte-for-byte identical settings, every time, forever.</p>
+  <p>This isn't purism. It's what makes the thing testable. If a language model generated the settings, every run would differ slightly, and we could never tell whether a bad result meant a bad theory or a bad roll of the dice. It also means a Recipe can be regenerated years later and be provably the same.</p>
+  <p>Two more rules I'd want us to hold:</p>
+  <ul class="bullets">
+    <li><strong>Camera knowledge is data, never code.</strong> Adding a body means writing a JSON file. If adding a camera ever forces a change to the <em>Strain</em> schema, the abstraction has failed — we stop the line and rethink.</li>
+    <li><strong>Strains are immutable.</strong> Once signed off, never edited. Taste shifts become a new Strain that remembers its parent. A family tree, not an overwrite — otherwise you can never show someone how their eye actually moved.</li>
+  </ul>
+
+  <hr class="divider" />
+
+  <h2>Honesty as a feature, not a disclaimer</h2>
+  <p>Every camera can express some of a Strain and not the rest. A 7D has no grain control at all. An iPhone gives you nothing for sharpness.</p>
+  <p>So a Recipe card states a number — <em>"this body can express 78% of your look"</em> — then names exactly what it couldn't do and routes those dimensions to a Lightroom preset instead.</p>
+  <p>It never silently drops part of someone's taste and calls the job finished.</p>
+  <p>I think this is the most defensible thing about the product, and the hardest to copy, because it requires admitting limitations that marketing instincts push you to hide. A card that says <em>"82%, and here's the 18% I couldn't reach"</em> earns trust that a card claiming perfection never will.</p>
+
+  <div class="card">
+    <div class="card-head">
+      <span>Fujifilm X-T5</span>
+      <span>Fidelity <b>82%</b></span>
+    </div>
+    <div class="row"><span>FILM SIMULATION</span><span>Classic Negative</span></div>
+    <div class="row"><span>WHITE BALANCE</span><span>Auto&nbsp; R−1 / B+2</span></div>
+    <div class="row"><span>HIGHLIGHT TONE</span><span>−1</span></div>
+    <div class="row"><span>SHADOW TONE</span><span>−2</span></div>
+    <div class="row"><span>COLOR</span><span>−2</span></div>
+    <div class="row"><span>SHARPNESS</span><span>−1</span></div>
+    <div class="row"><span>GRAIN EFFECT</span><span>Weak / Small</span></div>
+    <div class="row"><span>CLARITY</span><span>−2</span></div>
+    <div class="row"><span>EXPOSURE COMP.</span><span>+1/3 <span class="hint">if it suits</span></span></div>
+    <div class="card-post">
+      <b>Carried to your Lightroom preset</b>
+      This body can't reach the colour separation you like, or the teal you keep putting in your shadows. Both are in the preset instead.
+    </div>
+  </div>
+  <p class="caption">Two minutes to enter. Save to C1, name it after yourself.</p>
+
+  <hr class="divider" />
+
+  <h2>What we don't know</h2>
+  <p>I'd rather hand you the open questions than a polished story.</p>
+  <ol class="questions">
+    <li><strong>Does taste survive the trip?</strong> Eye → written card → settings → photo. Every hop can lose something. This is the whole experiment.</li>
+    <li><strong>Is a −100…+100 vocabulary rich enough</strong> to describe how photographers actually see, or does it flatten the thing that makes someone's work theirs?</li>
+    <li><strong>Does "nearest built-in look, then fine-tune" beat building from zero?</strong> A strong intuition, completely untested.</li>
+    <li><strong>Do photographers even want this?</strong> Real risk. Some of the pleasure is in the searching. Handing someone their own look on a card might feel like a gift, or like being told who you are.</li>
+    <li><strong>Is a Strain private or social?</strong> Do people want to wear each other's taste? That question is the difference between a tool and a network.</li>
+    <li><strong>How this ever makes money.</strong> Entirely open. I have opinions, not answers.</li>
+  </ol>
+  <p class="note" style="margin-top:1.25rem">Question 4 is the one I most want your read on, because it's a taste question rather than an engineering one — and it's where I'm least qualified.</p>
+
+  <hr class="divider" />
+
+  <h2>The experiment that settles it</h2>
+  <p>Small, cheap, and designed to fail fast if it's going to.</p>
+  <ol class="steps">
+    <li>A photographer picks 10–15 images they love, one line each on why.</li>
+    <li>We synthesise a Strain and read it back in plain English. <strong>They correct it and sign off.</strong> If it doesn't sound like them, we stop here — synthesis is wrong, no camera needed.</li>
+    <li>The engine turns it into a settings card for their body, plus a Lightroom preset.</li>
+    <li>They shoot a normal weekend, some frames their usual way, some on the new slot.</li>
+    <li>Blind side-by-side comparison, then one question: <em>do any of these look like what you've been trying to make?</em></li>
+  </ol>
+  <p class="pull">That last sentence, in their own words, is the ballgame.</p>
+
+  <h3>Reading the results</h3>
+  <p>Four outcomes, each pointing somewhere different:</p>
+  <div class="tablewrap">
+    <table class="grid-table">
+      <thead>
+        <tr><th></th><th>Recipe preferred</th><th>Recipe not preferred</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Readback confirmed</strong></td>
+          <td>Thesis holds for that Strain</td>
+          <td>Translation is the weak link → engine and profile work</td>
+        </tr>
+        <tr>
+          <td><strong>Readback rejected</strong></td>
+          <td>Synthesis is the weak link → prompt and schema work</td>
+          <td>Back to first principles</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:1rem">We shouldn't build another screen until we've seen where a few real photographers land in that grid.</p>
+
+  <hr class="divider" />
+
+  <h2>Where you come in</h2>
+  <p>I can build the system. I can't be the authority on whether the output is any good — and if I'm the only judge, I'll fool myself. That's the gap, and it isn't a small one.</p>
+  <p><strong>What I'd want from you:</strong></p>
+  <ul class="bullets">
+    <li><strong>The photographic authority.</strong> Is the Strain vocabulary right? Does it describe how photographers actually talk about their own work, or how an engineer imagines they do?</li>
+    <li><strong>Judging output.</strong> When a card produces something — is it good? Is it <em>them</em>? You'll see things in a frame I won't.</li>
+    <li><strong>Credibility and reach.</strong> Photographers will trust this coming from a photographer in a way they won't from software.</li>
+    <li><strong>Killing bad ideas early.</strong> The feature list I'd write on my own would be twice as long and half as good.</li>
+  </ul>
+  <p style="margin-top:1.125rem"><strong>What I bring:</strong> the architecture, the engineering, the AI pipeline, and a background in building taste-curation systems — the same problem in a different medium.</p>
+
+  <hr class="divider" />
+
+  <h2>What's genuinely undecided between us</h2>
+  <p>I'm not going to pretend I've worked out the shape of this and hand you a term sheet. Roles, split, time commitment, whose name is on it — all open, and all worth a real conversation rather than my unilateral guess.</p>
+  <p>What I'd propose: <strong>run the experiment first.</strong> Weeks, not months, low stakes on both sides. If the thesis holds and working together feels good, we sort out the structure with actual evidence in hand instead of enthusiasm. If the thesis breaks, we've both learned something interesting and lost very little.</p>
+  <p class="pull">The worst version of this is agreeing terms for a thing that turns out not to work.</p>
+
+  <div class="closing">
+    <h2>What happens next</h2>
+    <p><strong>Now</strong> — finish the engine and the six camera profiles. Mostly my end.</p>
+    <p><strong>Then</strong> — run the experiment on ourselves first, then a handful of photographers.</p>
+    <p><strong>After that</strong> — a simple web version, so photographers we can't sit next to can run the same test. Only if the results earn it.</p>
+    <p><strong>Everything else</strong> — taste maps, lineage, the advisor, the social layer — stays on paper until the core claim survives contact with real photographers.</p>
+    <p style="margin-top:0.375rem">The whole discipline here is not building the app until we know the idea is real.</p>
+  </div>
+
+  <p class="signoff">Tell me where I'm wrong.<br />That's the most useful thing you can do with this.</p>
+
+</div>
+</body>
+</html>
